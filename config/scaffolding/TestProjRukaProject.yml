@@ -14,42 +14,181 @@ packages:
   gitUsername: manoj-jannu-IBM
   gitBranch: main
 - name: DADA_RefDataDocTypeTests
+  version: "1.0"
   gitServerName: SIQAGitHub
   gitUrl: https://github.com/manoj-jannu-IBM
   gitUsername: manoj-jannu-IBM
   gitBranch: main
 - name: WmSalesforceProvider
+  version: 10.7.0.0.71
   wpmServer: https://packages.webmethods.io
   wpmRegistry: supported
+services:
+- serviceName: project.testprojruka.WmSalesforceProvider.com_softwareag_cloudstreams_salesforce_v53.connections:rukaTest
+  packages:
+  - name: TestProjRukaProject
+    version: "1.0"
+  - name: DADA_GlobalVariable1
+    version: "1.0"
+  - name: WmSalesforceProvider
+    version: 10.7.0.0.71
+  - name: DADA_RefDataDocTypeTests
+    version: "1.0"
+- serviceName: project.testprojruka.integrations:GVDAF
+  packages:
+  - name: TestProjRukaProject
+    version: "1.0"
+  - name: DADA_GlobalVariable1
+    version: "1.0"
+  - name: WmSalesforceProvider
+    version: 10.7.0.0.71
+  - name: DADA_RefDataDocTypeTests
+    version: "1.0"
+- serviceName: GB_1:readGlobalvariable
+  packages:
+  - name: DADA_GlobalVariable1
+    version: "1.0"
+- serviceName: pub.globalVariable:getGlobalVariable
+  packages:
+  - name: WmPublic
+    version: 11.1.0.0.2110
+- serviceName: project.testprojruka.integrations:SimpleDAF
+  packages:
+  - name: TestProjRukaProject
+    version: "1.0"
+  - name: DADA_GlobalVariable1
+    version: "1.0"
+  - name: WmSalesforceProvider
+    version: 10.7.0.0.71
+  - name: DADA_RefDataDocTypeTests
+    version: "1.0"
+- serviceName: pub.date:getCurrentDate
+  packages:
+  - name: WmPublic
+    version: 11.1.0.0.2110
+- serviceName: project.testprojruka.integrations:ruka
+  packages:
+  - name: TestProjRukaProject
+    version: "1.0"
+  - name: DADA_GlobalVariable1
+    version: "1.0"
+  - name: WmSalesforceProvider
+    version: 10.7.0.0.71
+  - name: DADA_RefDataDocTypeTests
+    version: "1.0"
+- serviceName: DADA_RefDataDocTypeTests.refdata:PersonRefData
+  packages:
+  - name: DADA_RefDataDocTypeTests
+    version: "1.0"
 configurationVariables:
   jdbc.SAP TxStore Pool.maxConns: "10"
-  jdbc.jdbcTestPool.waitingThread: "0"
-  jdbc.jdbcTestPool.minConns: "0"
-  jdbc.jdbcTestPool.expireTime: "60000"
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.minimumPoolSize
+  : "1"
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.cn.providerUrl
+  : https://orgfarm-f511aefe02-dev-ed.develop.my.salesforce.com/services/Soap/u/53.0
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.cn.tcpNoDelay
+  : "false"
   jdbcfunc.SAPTxStore.failFastMode: false
   jdbc.SAP TxStore Pool.poolThreshold: "0"
   jdbc.jdbcTestPool.snoopparms: ddtdbg.ProtocolTraceEnable=true;ddtdbg.ProtocolTraceMaxline=16;ddtdbg.ProtocolTraceLocation=logs/snoop/jdbcTestPool.log;ddtdbg.ProtocolTraceShowTime=true
-  jdbc.SAP TxStore Pool.dbURL: jdbc:mysql://localhost:3306/SAPTRANSACTIONSTORE?useSSL=false&characterEncoding=utf-8&autoReconnect=true&maxReconnects=5&sessionVariables=wait_timeout=2147483
-  jdbc.jdbcTestPool.userid: root
-  jdbc.jdbcTestPool.maxConns: "10"
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.blockTimeout
+  : "1000"
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.cn.validateAfterInactivity
+  : "1000"
   jdbc.SAP TxStore Pool.spyenabled: "false"
+  jdbc.jdbcTestPool.maxConns: "10"
+  jdbc.jdbcTestPool.userid: root
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.cn.hostnameVerifier
+  : org.apache.http.conn.ssl.DefaultHostnameVerifier
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.cn.reuseAddr
+  : "false"
   jdbc.SAP TxStore Pool.useSSL: "false"
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.oauth_v20.refreshToken
+  : "{AES}EQHy/XAuhQ5jza5ZKR2OX2aRG9b0kW9rPMXAkNSljzgsQVHUP6oWl21IzdJmxjTyG5/wpUEaX25O0N2KvUR4xBJAH+kkGCihHXguHLPhOkVRbsXyBebXXytmv/3IY8IJ"
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.cn.socketLinger
+  : "-1"
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.startupRetryCount
+  : "0"
+  jdbc.SAP TxStore Pool.password: "{AES}nrGf3u7Wt20hFBGh5ZeEuQ=="
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.oauth_v20.scope
+  : offline_access api refresh_token
+  jdbc.jdbcTestPool.spyenabled: "false"
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.oauth_v20.accessTokenRefreshURL
+  : https://login.salesforce.com/services/oauth2/token
+  jdbc.SAP TxStore Pool.spyparms: SpyAttributes=(log=(file)logs/spy/SAP_TxStore_Pool.log;logTName=yes;timestamp=yes)
+  jdbc.jdbcTestPool.snoopenabled: "false"
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.maximumPoolSize
+  : "10"
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.oauth.consumerSecret
+  : "{AES}AicILy8RyQFZ+0UWhsR8Et2hvNk13xGJI6AFcnbCu2j287dmuXi8hSkBMsBkYj3Si2a/NtjE1J31e6P02a6nQWmK1wuN3U1rA1B0VhuZoUw="
+  jdbc.SAP TxStore Pool.snoopenabled: "false"
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.cn.keepAliveInterval
+  : "300000"
+  jdbc.jdbcTestPool.spyparms: SpyAttributes=(log=(file)logs/spy/jdbcTestPool.log;logTName=yes;timestamp=yes)
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.oauth_v20.authorizationServerUrl
+  : https://orgfarm-f511aefe02-dev-ed.develop.my.salesforce.com/services/oauth2/authorize
+  jdbc.SAP TxStore Pool.expireTime: "60000"
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.cn.connectTimeout
+  : "180000"
+  jdbc.SAP TxStore Pool.minConns: "5"
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.oauth_v20.authorizationHeaderPrefix
+  : Bearer
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.cn.enableSNI
+  : "true"
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.poolIncrementSize
+  : "1"
+  jdbc.SAP TxStore Pool.driverAlias: MySQL CC Driver
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.connectionEnabled
+  : "true"
+  jdbcfunc.SAPTxStore.connPoolAlias: SAP TxStore Pool
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.cn.retryCount
+  : "3"
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.poolable
+  : "true"
+  jdbc.jdbcTestPool.waitingThread: "0"
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.cn.socketStaleCheck
+  : "true"
+  jdbc.jdbcTestPool.minConns: "0"
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.oauth_v20.authenticationServerUrl
+  : https://orgfarm-f511aefe02-dev-ed.develop.my.salesforce.com/services/oauth2/token
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.cn.retryIfRequestSentOk
+  : "true"
+  jdbc.jdbcTestPool.expireTime: "60000"
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.expireTimeout
+  : "1000"
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.oauth_v20.refreshAccessToken
+  : "true"
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.oauth.accessToken
+  : "{AES}dHW1JP6pNt3N5J6D4loNv0FAgIbNZikz91Oey6JuQfLg9nNJIUyPx5Jz/s/0X6Jky9eul8R9syVcQjEVEtwi5vdF4/7KOeLwFsLWcSpg9g13V6O1oaPTpoScEnJ8zluAky4zIB89Go9LgUhYbnbch2mK1wuN3U1rA1B0VhuZoUw="
+  jdbc.SAP TxStore Pool.dbURL: jdbc:mysql://localhost:3306/SAPTRANSACTIONSTORE?useSSL=false&characterEncoding=utf-8&autoReconnect=true&maxReconnects=5&sessionVariables=wait_timeout=2147483
   jdbc.SAP TxStore Pool.waitingThread: "10"
   jdbc.SAP TxStore Pool.description: Connection Pool for the SAP Transaction Store
   jdbc.jdbcTestPool.driverAlias: MySQL Database Java Connector Driver
-  jdbc.SAP TxStore Pool.password: "{AES}nrGf3u7Wt20hFBGh5ZeEuQ=="
-  jdbc.jdbcTestPool.spyenabled: "false"
-  jdbc.SAP TxStore Pool.spyparms: SpyAttributes=(log=(file)logs/spy/SAP_TxStore_Pool.log;logTName=yes;timestamp=yes)
-  jdbc.jdbcTestPool.snoopenabled: "false"
-  jdbc.SAP TxStore Pool.snoopenabled: "false"
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.cx.grant_type
+  : refresh_token
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.oauth_v20.instanceURL
+  : https://orgfarm-f511aefe02-dev-ed.develop.my.salesforce.com
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.cn.readTimeout
+  : "180000"
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.oauth_v20.authorizationHeaderInTokenRefresh
+  : "false"
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.timeoutType
+  : auto
   jdbc.SAP TxStore Pool.snoopparms: ddtdbg.ProtocolTraceEnable=true;ddtdbg.ProtocolTraceMaxline=16;ddtdbg.ProtocolTraceLocation=logs/snoop/SAP_TxStore_Pool.log;ddtdbg.ProtocolTraceShowTime=true
   jdbc.jdbcTestPool.password: "{AES}er+I3U8nDVm8F4DBRST1+A=="
-  jdbc.jdbcTestPool.spyparms: SpyAttributes=(log=(file)logs/spy/jdbcTestPool.log;logTName=yes;timestamp=yes)
   jdbc.jdbcTestPool.dbURL: jdbc:mysql://mysql.test.local:3306/webm
   jdbc.jdbcTestPool.poolThreshold: "0"
-  jdbc.SAP TxStore Pool.expireTime: "60000"
-  jdbc.SAP TxStore Pool.minConns: "5"
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.oauth.consumerId
+  : 3MVG97L7PWbPq6Uyep76O9fpPy2_uHcvG1f.M13oVezKgr7BCIES_ekum5zVVOtSUzassuRByKdQPlSLgiA5_
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.cn.enableCompression
+  : "false"
   jdbc.SAP TxStore Pool.userid: root
-  jdbc.SAP TxStore Pool.driverAlias: MySQL CC Driver
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.oauth_v20.accessTokenRefreshURLRequest
+  : Body Query String
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.startupBackoffSecs
+  : "10"
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.cn.idleTimeout
+  : "-1"
+  ? cloudstreamsconnection.project..testprojruka..WmSalesforceProvider..com_softwareag_cloudstreams_salesforce_v53..connections:rukaTest.cn.sockBuffSize
+  : "8192"
   jdbc.jdbcTestPool.useSSL: "false"
-  jdbcfunc.SAPTxStore.connPoolAlias: SAP TxStore Pool
